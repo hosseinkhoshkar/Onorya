@@ -11,7 +11,7 @@ import { InputLayerSection } from '@/components/InputLayerSection'
 import { OutputLayerSection } from '@/components/OutputLayerSection'
 import { FAQSection } from '@/components/FAQSection'
 import { ScrollRevealGradient } from '@/components/ScrollGradientBackground'
-import { Footer } from '@/components/footer'
+import { Footer } from '@/components/Footer'
 import { useKV } from '@github/spark/hooks'
 import { translations, type Language } from '@/lib/i18n'
 
