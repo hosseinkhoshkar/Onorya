@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { List, X } from "@phosphor-icons/react";
 import { LanguageToggle } from "./LanguageToggle";
+import logo from "@/assets/logo-transparent.png";
 import type { Language } from "@/lib/i18n";
 
 interface HeaderProps {
@@ -95,16 +96,18 @@ export function Header({ language, onLanguageChange, nav }: HeaderProps) {
             : "bg-white/40 backdrop-blur-md border-b border-white/20"
         }`}
       >
-        <div className="container max-w-7xl px-6 py-4">
+        <div className="container max-w-7xl px-6 py-0">
           <div className="flex items-center justify-between">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-2xl font-bold bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent"
-            >
-              ONORYA
-            </motion.div>
 
+            {/* LOGO */}
+            <img
+              src={logo}
+              alt="Onorya Logo"
+              className="w-[80px] h-auto cursor-pointer"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            />
+
+            {/* NAVIGATION */}
             <nav className="hidden md:flex items-center gap-8">
               {navItems.map((item) => (
                 <button
@@ -117,6 +120,7 @@ export function Header({ language, onLanguageChange, nav }: HeaderProps) {
                   }`}
                 >
                   {item.label}
+
                   {activeSection === item.id && (
                     <motion.div
                       layoutId="activeUnderline"
@@ -133,7 +137,20 @@ export function Header({ language, onLanguageChange, nav }: HeaderProps) {
               ))}
             </nav>
 
+            {/* RIGHT CONTROLS */}
             <div className="flex items-center gap-4">
+
+              {/* NEW BUTTON — BOOK A DEMO */}
+              <Button
+                onClick={() => {
+                  const el = document.getElementById("demo-form");
+                  if (el) el.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="hidden md:block bg-accent text-accent-foreground px-5 py-2 rounded-lg hover:bg-accent/90 transition"
+              >
+                Book a Demo
+              </Button>
+
               <LanguageToggle language={language} onToggle={onLanguageChange} />
 
               <Button
@@ -147,6 +164,7 @@ export function Header({ language, onLanguageChange, nav }: HeaderProps) {
             </div>
           </div>
 
+          {/* MOBILE MENU */}
           {isMobileMenuOpen && (
             <motion.nav
               initial={{ opacity: 0, height: 0 }}
@@ -167,6 +185,14 @@ export function Header({ language, onLanguageChange, nav }: HeaderProps) {
                   {item.label}
                 </button>
               ))}
+
+              {/* BOOK A DEMO also in mobile menu */}
+              <button
+                onClick={() => scrollToSection("demo-form")}
+                className="block w-full text-left py-2 text-sm font-semibold text-accent pl-4"
+              >
+                Book a Demo
+              </button>
             </motion.nav>
           )}
         </div>

@@ -73,8 +73,8 @@ export function NeuronBackground() {
 
         if (dist < maxDist && dist > 0 && timeSinceMouseMove < 100) {
           const force = (maxDist - dist) / maxDist;
-          node.vx -= (dx / dist) * force * 0.3;
-          node.vy -= (dy / dist) * force * 0.3;
+          node.vx -= (dx / dist) * force * 1;
+          node.vy -= (dy / dist) * force * 1;
         }
 
         const returnToOriginalX = node.originalX - node.x;
@@ -90,8 +90,8 @@ export function NeuronBackground() {
           node.vy += returnToOriginalY * returnForce;
         }
 
-        node.vx += node.autonomousVx * 0.3;
-        node.vy += node.autonomousVy * 0.3;
+        node.vx += node.autonomousVx * 0.8;
+        node.vy += node.autonomousVy * 0.8;
 
         node.x += node.vx;
         node.y += node.vy;
@@ -99,7 +99,7 @@ export function NeuronBackground() {
         node.vx *= 0.92;
         node.vy *= 0.92;
 
-        const maxDistFromOriginal = 50;
+        const maxDistFromOriginal = 100;
         const distFromOriginal = Math.sqrt(
           Math.pow(node.x - node.originalX, 2) +
             Math.pow(node.y - node.originalY, 2)

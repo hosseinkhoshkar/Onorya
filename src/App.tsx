@@ -11,6 +11,7 @@ import { InputLayerSection } from '@/components/InputLayerSection'
 import { OutputLayerSection } from '@/components/OutputLayerSection'
 import { FAQSection } from '@/components/FAQSection'
 import { ScrollRevealGradient } from '@/components/ScrollGradientBackground'
+import { Footer } from '@/components/footer'
 import { useKV } from '@github/spark/hooks'
 import { translations, type Language } from '@/lib/i18n'
 
@@ -81,14 +82,9 @@ function App() {
         items={t.faq.items}
       />
       
-      <footer className="py-6 bg-black text-white">
-        <div className="container max-w-7xl px-6 text-center">
-          <p className="text-sm opacity-70">
-            © 2024 ONORYA. All rights reserved.
-          </p>
-        </div>
-      </footer>
-      
+      {/* NEW FOOTER */}
+      <Footer />
+
       <Toaster />
     </div>
   )
